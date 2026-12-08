@@ -37,7 +37,7 @@
     "butterchurn": "2.6.7",
     "butterchurn-presets": "2.4.7",
     "idb": "8.0.4",
-    "music-metadata": "12.1.0",
+    "music-metadata": "13.0.5",
     "three": "0.187.0"
   },
   "devDependencies": {

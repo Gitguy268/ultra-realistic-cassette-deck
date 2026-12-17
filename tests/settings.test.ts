@@ -32,6 +32,7 @@ describe('parseSettings', () => {
       },
       effects: false,
       windToTrack: false,
+      cleanRip: true,
       background: false,
     };
     expect(parseSettings(JSON.parse(JSON.stringify(settings)))).toEqual(settings);

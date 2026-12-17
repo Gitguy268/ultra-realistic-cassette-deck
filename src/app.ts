@@ -280,6 +280,7 @@ const cassetteType = byId<HTMLSelectElement>('cassette-type');
 const recordedNr = byId<HTMLSelectElement>('recorded-nr');
 const condition = byId<HTMLSelectElement>('condition');
 const effects = byId<HTMLInputElement>('effects');
+const cleanRipCheck = byId<HTMLInputElement>('clean-rip');
 const windToTrack = byId<HTMLInputElement>('wind-to-track');
 const backgroundCheck = byId<HTMLInputElement>('background');
 const visualizerSelect = byId<HTMLSelectElement>('visualizer');
@@ -300,6 +301,7 @@ wowFlutter.checked = restored.wowFlutter;
 imperfection.value = String(restored.imperfection);
 visualizerSelect.value = restored.visualizer;
 effects.checked = restored.effects;
+cleanRipCheck.checked = restored.cleanRip;
 windToTrack.checked = restored.windToTrack;
 // Unset means automatic: on for touch devices, where a locked phone should keep playing.
 backgroundCheck.checked =
@@ -341,6 +343,7 @@ function saveSettings(): void {
       visualizer: visualizerSelect.value,
       effects: effects.checked,
       windToTrack: windToTrack.checked,
+      cleanRip: cleanRipCheck.checked,
       background: backgroundChosen ? backgroundCheck.checked : null,
     }),
   );
@@ -384,8 +387,10 @@ deck.program.choice = tapeChoice.value as TapeChoice;
 function applyOptions(): void {
   deck.setOptions({ effects: effects.checked, windToTrack: windToTrack.checked });
   deck.engine.setBackground(backgroundCheck.checked);
+  deck.engine.setCleanRip(cleanRipCheck.checked);
 }
 effects.addEventListener('change', applyOptions);
+cleanRipCheck.addEventListener('change', applyOptions);
 windToTrack.addEventListener('change', applyOptions);
 applyOptions();
 

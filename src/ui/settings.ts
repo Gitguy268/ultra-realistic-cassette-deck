@@ -59,6 +59,7 @@ export interface Settings {
   effects: boolean;
   /** A track chosen in the library is wound to, rather than jumped to. */
   windToTrack: boolean;
+  cleanRip: boolean;
   /** Route the sound through a media element so a locked phone keeps playing; null = automatic. */
   background: boolean | null;
 }
@@ -83,6 +84,7 @@ export const DEFAULT_SETTINGS: Settings = {
   graphicEq: FLAT_EQ,
   effects: true,
   windToTrack: true,
+  cleanRip: false,
   background: null,
 };
 
@@ -130,6 +132,7 @@ export function parseSettings(raw: unknown): Settings {
     graphicEq: parseGraphicEq(stored.graphicEq),
     effects: flag(stored.effects, d.effects),
     windToTrack: flag(stored.windToTrack, d.windToTrack),
+    cleanRip: flag(stored.cleanRip, d.cleanRip),
     background: typeof stored.background === 'boolean' ? stored.background : null,
   };
 }

@@ -90,6 +90,7 @@ double-click it.
 | A three-digit mechanical counter that counts reel turns, with its reset button                             | Shipped                           |
 | Noise reduction B and C as companders, tuned to the published reduction per frequency                      | Shipped                           |
 | Tape hiss by type, playback EQ at 120 or 70 µs; a mismatched selector or NR switch sounds as it would      | Shipped                           |
+| Clean my rip: LvW-DeCrackle takes hiss and clicks out of imported tape or vinyl rips (off by default)      | Shipped                           |
 | Head bump, treble saturation, azimuth error on side B, wow and flutter, in an AudioWorklet                 | Shipped                           |
 | Condition New to Chewed: dropouts and creases at fixed places on the tape                                  | Shipped                           |
 | Needle VU meters with VU ballistics and a lamp; LEDs for the play direction and the power                  | Shipped                           |

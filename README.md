@@ -41,12 +41,7 @@ feature, double-click to run, no server.
 | :---------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
 | <img src="docs/screenshots/mobile-dark.png" alt="The deck on a phone in dark mode" width="170"> | <img src="docs/screenshots/mobile-light.png" alt="The deck on a phone in light mode" width="170"> | <img src="docs/screenshots/finishes-black.jpg" alt="The deck in its black finish, seen straight on" width="300"> |
 
-<!-- live-links -->
-
 **Live:** [gitguy268.github.io/ultra-realistic-cassette-deck](https://gitguy268.github.io/ultra-realistic-cassette-deck/) · [gitguy268-ultra-realistic-cassette-deck.vercel.app](https://gitguy268-ultra-realistic-cassette-deck.vercel.app)
-<!-- /live-links -->
-
-<!-- run-steps:start -->
 
 ## Run it locally, step by step
 
@@ -76,7 +71,6 @@ feature, double-click to run, no server.
 Or, without Node: download `ultra-realistic-cassette-deck.html` from the
 [latest release](https://github.com/Gitguy268/ultra-realistic-cassette-deck/releases/tag/latest) and
 double-click it.
-<!-- run-steps:end -->
 
 ## Features
 

@@ -17,6 +17,7 @@ import {
   type WorkletReply,
 } from './worklets/messages';
 import { levelSlices } from './levels';
+import { cleanRip } from './clean-rip';
 import { loadWorklet } from './load-worklet';
 import workletUrl from './worklets/tape.worklet.ts?worker&url';
 
@@ -72,6 +73,7 @@ export class AudioEngine {
   private elementSource: MediaElementAudioSourceNode | null = null;
   private objectUrl: string | null = null;
   private rate = 1;
+  private cleanRipOn = false;
   private streamRate = 1;
   private volume = 0.8;
   private wowFlutter: WowFlutterParams = DEFAULT_WOW_FLUTTER;
@@ -153,6 +155,15 @@ export class AudioEngine {
   }
 
   /** "Keep playing with the screen locked": sound goes through an audio element, which a phone keeps alive. */
+  /**
+   * "Clean my rip": tracks decoded from now on go through LvW-DeCrackle first, so the clicks and hiss
+   * of a digitized record or tape are gone and only the deck's own tape sound is heard. Large files
+   * that play in streaming mode are not cleaned.
+   */
+  setCleanRip(on: boolean): void {
+    this.cleanRipOn = on;
+  }
+
   setBackground(on: boolean): void {
     this.background = on;
     this.route();
@@ -318,9 +329,13 @@ export class AudioEngine {
       if (this.modeValue === 'decode') {
         const ready = this.ahead?.file === file ? this.ahead.buffer : null;
         this.ahead = null;
-        const decoded = await (ready ??
-          file.arrayBuffer().then((b) => graph.ctx.decodeAudioData(b)));
+        let decoded = await (ready ?? file.arrayBuffer().then((b) => graph.ctx.decodeAudioData(b)));
         if (token !== this.loadToken) return;
+        if (this.cleanRipOn) {
+          const cleaned = await cleanRip(graph.ctx, decoded, () => token !== this.loadToken);
+          if (!cleaned || token !== this.loadToken) return;
+          decoded = cleaned;
+        }
         this.buffer = decoded;
         const channels: Float32Array[] = [];
         for (let c = 0; c < decoded.numberOfChannels; c++) channels.push(decoded.getChannelData(c));

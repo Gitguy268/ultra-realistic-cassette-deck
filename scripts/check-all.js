@@ -10,6 +10,7 @@ const CHECKS = [
   'tape',
   'formats',
   'transport',
+  'clean-rip',
   'reverse',
   'parts',
   'sfx',

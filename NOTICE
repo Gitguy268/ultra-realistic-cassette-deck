@@ -5,7 +5,7 @@ Licensed under the MIT License. See LICENSE.
 Runtime dependencies
 --------------------
 
-@fontsource-variable/inter 5.3.0
+@fontsource-variable/inter 5.3.2
   Self-hosted packaging of the Inter typeface by Rasmus Andersson.
   SIL Open Font License 1.1. Copyright (c) 2016 The Inter Project Authors
   (https://github.com/rsms/inter). The licence text ships with every build
@@ -70,19 +70,19 @@ Webamp (MIT)
 Development dependencies
 ------------------------
 
-vite 8.3.8 (MIT)
+vite 8.4.2 (MIT)
 vitest 5.1.2 (MIT)
 typescript 6.0.3 (Apache-2.0)
 eslint 10.16.0 (MIT)
 @eslint/js 10.0.1 (MIT)
 typescript-eslint 8.74.0 (MIT)
 globals 17.15.0 (MIT)
-eslint-config-prettier 10.1.9 (MIT)
-prettier 3.9.10 (MIT)
+eslint-config-prettier 10.2.0 (MIT)
+prettier 3.10.2 (MIT)
 @commitlint/cli 21.3.0 (MIT)
 @commitlint/config-conventional 21.3.0 (MIT)
 markdown-link-check 3.15.0 (ISC)
-@types/node 26.6.11 (MIT)
+@types/node 26.6.12 (MIT)
 vite-plugin-singlefile 2.3.4 (MIT)
   Inlines every script and style into the single-file build.
 @types/three 0.187.0 (MIT)
